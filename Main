@@ -1,0 +1,218 @@
+public class Main {
+    public static void main(String[] args) {
+        // Initialize the Turtle object
+        Turtle christmasTurtle = new Turtle();
+        christmasTurtle.speed(1);
+
+        // =========================================================================
+        // 1. TREE TRUNK (Saddlebrown rectangular base)
+        // =========================================================================
+        int trunkWidth = 44;
+        int trunkHeight = 60;
+        int trunkStartY = -70;
+
+        christmasTurtle.penColor("saddlebrown");
+        christmasTurtle.width(trunkWidth);
+        christmasTurtle.up();
+        christmasTurtle.home();
+        christmasTurtle.right(90);
+        christmasTurtle.forward(-trunkStartY);
+        christmasTurtle.down();
+        christmasTurtle.forward(trunkHeight);
+
+        // =========================================================================
+        // 2. FOLIAGE LAYERS (3 symmetrical green triangular tiers)
+        // =========================================================================
+        int foliageBrushSize = 6;
+        double[] tierBaseY = {-70, 5, 70};        // Starting Y-coordinate for each tier
+        double[] tierHeight = {110, 100, 90};    // Height of each tier
+        double[] tierSlope = {1.1, 0.95, 0.8};   // Width-to-height ratio of each tier
+
+        christmasTurtle.penColor("green");
+        christmasTurtle.width(foliageBrushSize);
+
+        for (int layer = 0; layer < tierBaseY.length; layer++) {
+            for (double currentH = 0; currentH <= tierHeight[layer]; currentH += 4) {
+                double halfWidth = (tierHeight[layer] - currentH) * tierSlope[layer];
+
+                christmasTurtle.up();
+                christmasTurtle.home();
+                christmasTurtle.left(90);
+                christmasTurtle.forward(tierBaseY[layer] + currentH);
+                christmasTurtle.left(90);
+                christmasTurtle.forward(halfWidth);
+                christmasTurtle.right(180);
+                christmasTurtle.down();
+                christmasTurtle.forward(halfWidth * 2);
+            }
+        }
+
+        // =========================================================================
+        // 3. TREE TOPPER STAR (5-pointed yellow star)
+        // =========================================================================
+        int starCenterY = 168;
+        int starMaxSize = 34;
+
+        christmasTurtle.penColor("yellow");
+        christmasTurtle.width(4);
+
+        for (double starSize = starMaxSize; starSize >= 4; starSize -= 5) {
+            christmasTurtle.up();
+            christmasTurtle.home();
+            christmasTurtle.left(90);
+            christmasTurtle.forward(starCenterY);
+            christmasTurtle.left(90);
+            christmasTurtle.forward(starSize / 2.0);
+            christmasTurtle.right(180);
+            christmasTurtle.left(90);
+            christmasTurtle.backward(starSize * 0.16);
+            christmasTurtle.right(90);
+            christmasTurtle.down();
+
+            // Draw 5 points of the star
+            for (int point = 0; point < 5; point++) {
+                christmasTurtle.forward(starSize);
+                christmasTurtle.right(144);
+            }
+        }
+
+        // =========================================================================
+        // 4. WHITE GARLANDS (Consolidated into a single loop for efficiency)
+        // =========================================================================
+        double[] garlandStartX = {38, 55, 72};
+        double[] garlandStartY = {105, 42, -28};
+        double[] garlandStep = {7.5, 10.8, 14.2};
+
+        christmasTurtle.penColor("white");
+        christmasTurtle.width(3);
+
+        for (int tier = 0; tier < garlandStartX.length; tier++) {
+            christmasTurtle.up();
+            christmasTurtle.home();
+            christmasTurtle.backward(garlandStartX[tier]);
+            christmasTurtle.left(90);
+            christmasTurtle.forward(garlandStartY[tier]);
+            christmasTurtle.right(90);
+            christmasTurtle.right(22);
+            christmasTurtle.down();
+
+            for (int segment = 0; segment < 11; segment++) {
+                christmasTurtle.forward(garlandStep[tier]);
+                christmasTurtle.left(4);
+            }
+        }
+
+        // =========================================================================
+        // 5. CHRISTMAS ORNAMENTS (Pastel & festive color palette)
+        // =========================================================================
+        int ornamentDiameter = 14;
+        double[] ornamentX = {-18, 18, -35, 0, 35, -52, -18, 18, 52};
+        double[] ornamentY = { 99, 99,  35, 31, 35, -33, -41, -41, -33};
+        String[] ornamentColors = {
+                "red", "aquamarine", "pink", "darkgoldenrod", "blue",
+                "goldenrod", "lightsalmon", "lightseagreen", "plum"
+        };
+
+        christmasTurtle.width(ornamentDiameter);
+
+        for (int index = 0; index < ornamentX.length; index++) {
+            christmasTurtle.penColor(ornamentColors[index]);
+            christmasTurtle.up();
+            christmasTurtle.home();
+
+            // Use conditional check for left/right movement
+            if (ornamentX[index] >= 0) {
+                christmasTurtle.forward(ornamentX[index]);
+            } else {
+                christmasTurtle.backward(-ornamentX[index]);
+            }
+
+            christmasTurtle.left(90);
+            christmasTurtle.forward(ornamentY[index]);
+            christmasTurtle.down();
+            christmasTurtle.forward(0.1);
+        }
+
+        // =========================================================================
+        // 6. GIFT BOXES (Square boxes with cross ribbons and bows under the tree)
+        // =========================================================================
+        double[] giftCenterX = {-60, 60};
+        int giftBottomY = -130; // Aligned with the bottom of the tree trunk
+        int giftWidth = 32;
+        int giftHeight = 28;
+
+        for (int box = 0; box < giftCenterX.length; box++) {
+            // Select gift box color using if-else
+            if (box == 0) {
+                christmasTurtle.penColor("crimson");
+            } else {
+                christmasTurtle.penColor("royalblue");
+            }
+
+            // Fill rectangular box body with horizontal lines for sharp corners
+            christmasTurtle.width(4);
+            for (int row = 0; row <= giftHeight; row += 3) {
+                christmasTurtle.up();
+                christmasTurtle.home();
+                christmasTurtle.forward(giftCenterX[box] - (giftWidth / 2.0));
+                christmasTurtle.left(90);
+                christmasTurtle.forward(giftBottomY + row);
+                christmasTurtle.right(90);
+                christmasTurtle.down();
+                christmasTurtle.forward(giftWidth);
+            }
+
+            // Select ribbon and bow color
+            if (box == 0) {
+                christmasTurtle.penColor("gold");
+            } else {
+                christmasTurtle.penColor("navajowhite");
+            }
+            christmasTurtle.width(4);
+
+            // Vertical center ribbon
+            christmasTurtle.up();
+            christmasTurtle.home();
+            christmasTurtle.forward(giftCenterX[box]);
+            christmasTurtle.left(90);
+            christmasTurtle.forward(giftBottomY);
+            christmasTurtle.down();
+            christmasTurtle.forward(giftHeight);
+
+            // Horizontal center ribbon
+            christmasTurtle.up();
+            christmasTurtle.home();
+            christmasTurtle.forward(giftCenterX[box] - (giftWidth / 2.0));
+            christmasTurtle.left(90);
+            christmasTurtle.forward(giftBottomY + (giftHeight / 2.0));
+            christmasTurtle.right(90);
+            christmasTurtle.down();
+            christmasTurtle.forward(giftWidth);
+
+            // Two bow loops on top of the gift box
+            christmasTurtle.width(3);
+            for (int side = -1; side <= 1; side += 2) {
+                christmasTurtle.up();
+                christmasTurtle.home();
+                christmasTurtle.forward(giftCenterX[box] + (side * 5));
+                christmasTurtle.left(90);
+                christmasTurtle.forward(giftBottomY + giftHeight + 4);
+                christmasTurtle.down();
+                for (int i = 0; i < 12; i++) {
+                    christmasTurtle.forward(2);
+                    christmasTurtle.right(30);
+                }
+            }
+        }
+
+        // =========================================================================
+        // 7. CLEANUP (Reset pen width and park the turtle at the bottom-right)
+        // =========================================================================
+        christmasTurtle.width(1);
+        christmasTurtle.up();
+        christmasTurtle.home();
+        christmasTurtle.forward(160);
+        christmasTurtle.right(90);
+        christmasTurtle.forward(160);
+    }
+}
