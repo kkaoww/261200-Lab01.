@@ -1,218 +1,292 @@
 public class Main {
+
     public static void main(String[] args) {
         // Initialize the Turtle object
         Turtle christmasTurtle = new Turtle();
-        christmasTurtle.speed(1);
+        christmasTurtle.speed(3);
+        christmasTurtle.hide();
 
-        // =========================================================================
-        // 1. TREE TRUNK (Saddlebrown rectangular base)
-        // =========================================================================
-        int trunkWidth = 44;
-        int trunkHeight = 60;
-        int trunkStartY = -70;
+        // --- DRAW SCENE LAYER BY LAYER ---
 
-        christmasTurtle.penColor("saddlebrown");
-        christmasTurtle.width(trunkWidth);
-        christmasTurtle.up();
-        christmasTurtle.home();
-        christmasTurtle.right(90);
-        christmasTurtle.forward(-trunkStartY);
-        christmasTurtle.down();
-        christmasTurtle.forward(trunkHeight);
+        // Night Sky (Deep Midnight Blue)
+        drawFilledRect(christmasTurtle, -500, -50, 1000, 550, "black");
 
-        // =========================================================================
-        // 2. FOLIAGE LAYERS (3 symmetrical green triangular tiers)
-        // =========================================================================
-        int foliageBrushSize = 6;
-        double[] tierBaseY = {-70, 5, 70};        // Starting Y-coordinate for each tier
-        double[] tierHeight = {110, 100, 90};    // Height of each tier
-        double[] tierSlope = {1.1, 0.95, 0.8};   // Width-to-height ratio of each tier
+        // Full Moon & Stars (Loy Krathong takes place on the full moon night)
+        drawFilledCircle(christmasTurtle, 320, 320, 45, "lemonchiffon");
+        drawStars(christmasTurtle);
 
-        christmasTurtle.penColor("green");
-        christmasTurtle.width(foliageBrushSize);
+        // Fireworks over London
+        drawFirework(christmasTurtle, -260, 330, 65, "deeppink");
+        drawFirework(christmasTurtle, 120, 350, 55, "deepskyblue");
 
-        for (int layer = 0; layer < tierBaseY.length; layer++) {
-            for (double currentH = 0; currentH <= tierHeight[layer]; currentH += 4) {
-                double halfWidth = (tierHeight[layer] - currentH) * tierSlope[layer];
+        // London Skyline Landmarks
+        drawLondonEye(christmasTurtle, -80, -50);
+        drawBigBen(christmasTurtle, -340, -50);
+        drawTowerBridge(christmasTurtle, 180, -50);
 
-                christmasTurtle.up();
-                christmasTurtle.home();
-                christmasTurtle.left(90);
-                christmasTurtle.forward(tierBaseY[layer] + currentH);
-                christmasTurtle.left(90);
-                christmasTurtle.forward(halfWidth);
-                christmasTurtle.right(180);
-                christmasTurtle.down();
-                christmasTurtle.forward(halfWidth * 2);
+        // Floating Sky Lanterns (Khom Loi)
+        drawLantern(christmasTurtle, -180, 230, 0.9);
+        drawLantern(christmasTurtle, 30, 270, 0.7);
+        drawLantern(christmasTurtle, 220, 240, 0.8);
+
+        // River Thames (Dark Teal-Blue Water + Shimmering Reflections)
+        drawFilledRect(christmasTurtle, -500, -450, 1000, 400, "darkblue");
+        drawWaterRipples(christmasTurtle);
+
+        // Floating Krathongs on the River Thames
+        drawKrathong(christmasTurtle, -200, -220, 1.1, "seagreen", "hotpink");
+        drawKrathong(christmasTurtle, 40, -170, 0.85, "mediumseagreen", "gold");
+        drawKrathong(christmasTurtle, 210, -290, 1.25, "forestgreen", "mediumorchid");
+    }
+
+    // Helper: Fill a rectangle by drawing dense horizontal lines
+    private static void drawFilledRect(Turtle t, double x, double y, double w, double h, String c) {
+        t.penColor(c);
+        t.width(3);
+        for (double i = 0; i <= h; i += 2) {
+            t.up();
+            t.setPosition(x, y + i);
+            t.down();
+            t.setPosition(x + w, y + i);
+        }
+    }
+
+    // Helper: Fill a circle using thick concentric rings
+    private static void drawFilledCircle(Turtle t, double cx, double cy, double r, String c) {
+        t.penColor(c);
+        t.width(4);
+        for (double rad = 1; rad <= r; rad += 2) {
+            t.up();
+            t.setPosition(cx, cy - rad);
+            t.setDirection(0);
+            t.down();
+            for (int step = 0; step < 36; step++) {
+                t.forward(2 * Math.PI * rad / 36.0);
+                t.left(10);
+            }
+        }
+    }
+
+    // Draw twinkling stars in the night sky
+    private static void drawStars(Turtle t) {
+        t.penColor("white");
+        double[][] stars = {{-400, 380}, {-150, 410}, {-20, 320}, {190, 390}, {410, 260}, {-300, 250}};
+        for (double[] s : stars) {
+            t.width(4);
+            t.up();
+            t.setPosition(s[0], s[1]);
+            t.down();
+            t.forward(1);
+        }
+    }
+
+    // Draw colorful fireworks
+    private static void drawFirework(Turtle t, double x, double y, double radius, String c) {
+        t.penColor(c);
+        for (int i = 0; i < 24; i++) {
+            t.up();
+            t.setPosition(x, y);
+            t.setDirection(i * 15);
+            t.width(2);
+            t.down();
+            t.forward(radius * 0.6);
+            t.penColor("yellow");
+            t.width(3);
+            t.forward(radius * 0.4);
+            t.penColor(c);
+        }
+    }
+
+    // Draw Big Ben (Elizabeth Tower)
+    private static void drawBigBen(Turtle t, double x, double y) {
+        // Tower body
+        drawFilledRect(t, x, y, 55, 220, "tan");
+        // Spire roof
+        t.penColor("darkslategray");
+        t.width(3);
+        for (double i = 0; i <= 27; i += 1.5) {
+            t.up();
+            t.setPosition(x + i, y + 220);
+            t.down();
+            t.setPosition(x + 27.5, y + 290);
+            t.setPosition(x + 55 - i, y + 220);
+        }
+        // Clock face
+        drawFilledCircle(t, x + 27.5, y + 185, 18, "cornsilk");
+        t.penColor("black");
+        t.width(2);
+        t.up();
+        t.setPosition(x + 27.5, y + 185);
+        t.down();
+        t.setPosition(x + 27.5, y + 198); // Minute hand
+        t.up();
+        t.setPosition(x + 27.5, y + 185);
+        t.down();
+        t.setPosition(x + 36, y + 185);   // Hour hand
+    }
+
+    // Draw the London Eye Ferris Wheel
+    private static void drawLondonEye(Turtle t, double cx, double baseY) {
+        double cy = baseY + 135;
+        double r = 115;
+
+        // Support A-frame legs
+        t.penColor("lightsteelblue");
+        t.width(5);
+        t.up();
+        t.setPosition(cx - 45, baseY);
+        t.down();
+        t.setPosition(cx, cy);
+        t.setPosition(cx + 45, baseY);
+
+        // Spokes
+        t.width(1);
+        t.penColor("cornflowerblue");
+        for (int i = 0; i < 24; i++) {
+            t.up();
+            t.setPosition(cx, cy);
+            t.setDirection(i * 15);
+            t.down();
+            t.forward(r);
+        }
+
+        // Outer glowing rim
+        t.penColor("hotpink");
+        t.width(4);
+        t.up();
+        t.setPosition(cx, cy - r);
+        t.setDirection(0);
+        t.down();
+        for (int i = 0; i < 72; i++) {
+            t.forward(2 * Math.PI * r / 72.0);
+            t.left(5);
+        }
+
+        // Passenger capsules
+        for (int i = 0; i < 16; i++) {
+            double angle = Math.toRadians(i * 22.5);
+            double px = cx + r * Math.cos(angle);
+            double py = cy + r * Math.sin(angle);
+            drawFilledCircle(t, px, py, 5, "cyan");
+        }
+    }
+
+    // Draw Tower Bridge silhouette on the right
+    private static void drawTowerBridge(Turtle t, double x, double y) {
+        String stone = "lightslategray";
+        // Two towers
+        drawFilledRect(t, x, y, 32, 135, stone);
+        drawFilledRect(t, x + 130, y, 32, 135, stone);
+        // Walkways & roadway
+        drawFilledRect(t, x - 35, y + 35, 230, 10, "steelblue");
+        drawFilledRect(t, x + 32, y + 105, 98, 8, "steelblue");
+        // Tower roofs
+        t.penColor("darkslateblue");
+        t.width(3);
+        for (int k = 0; k < 2; k++) {
+            double tx = x + (k * 130);
+            for (double i = 0; i <= 16; i += 2) {
+                t.up();
+                t.setPosition(tx + i, y + 135);
+                t.down();
+                t.setPosition(tx + 16, y + 165);
+                t.setPosition(tx + 32 - i, y + 135);
+            }
+        }
+    }
+
+    // Draw floating Thai sky lanterns (Khom Loi)
+    private static void drawLantern(Turtle t, double x, double y, double scale) {
+        drawFilledRect(t, x, y, 18 * scale, 24 * scale, "orange");
+        drawFilledRect(t, x + 4 * scale, y + 2 * scale, 10 * scale, 10 * scale, "palegoldenrod");
+    }
+
+    // Draw shimmering light ripples on the River Thames
+    private static void drawWaterRipples(Turtle t) {
+        t.width(2);
+        for (int i = 0; i < 35; i++) {
+            double rx = -450 + (i * 27) % 880;
+            double ry = -80 - (i * 11) % 340;
+            t.penColor(i % 2 == 0 ? "steelblue" : "khaki");
+            t.up();
+            t.setPosition(rx, ry);
+            t.setDirection(0);
+            t.down();
+            t.forward(25 + (i % 3) * 15);
+        }
+    }
+
+    // Draw a detailed Thai Krathong with banana leaf base, lotus petals, candle, and incense
+    private static void drawKrathong(Turtle t, double cx, double cy, double scale, String leafColor, String flowerColor) {
+        // 1. Water reflection glow beneath the krathong
+        t.penColor("goldenrod");
+        t.width(3);
+        for (int i = 0; i < 4; i++) {
+            t.up();
+            t.setPosition(cx - (35 - i * 7) * scale, cy - (18 + i * 6) * scale);
+            t.setDirection(0);
+            t.down();
+            t.forward((70 - i * 14) * scale);
+        }
+
+        // 2. Banana leaf base (Krathong bowl)
+        t.penColor(leafColor);
+        t.width(4);
+        for (double h = 0; h <= 22 * scale; h += 2) {
+            double halfW = (28 + h * 0.7) * scale;
+            t.up();
+            t.setPosition(cx - halfW, cy - 12 * scale + h);
+            t.down();
+            t.setPosition(cx + halfW, cy - 12 * scale + h);
+        }
+
+        // 3. Folded banana leaf spikes (กลีบกระทง) along the rim
+        String darkLeaf = "darkgreen";
+        for (int i = -3; i <= 3; i++) {
+            double px = cx + i * 11 * scale;
+            double py = cy + 10 * scale;
+            t.penColor(i % 2 == 0 ? "limegreen" : darkLeaf);
+            t.width(2);
+            for (double w = 0; w <= 6 * scale; w += 1.5) {
+                t.up();
+                t.setPosition(px - 6 * scale + w, py);
+                t.down();
+                t.setPosition(px, py + 15 * scale);
+                t.setPosition(px + 6 * scale - w, py);
             }
         }
 
-        // =========================================================================
-        // 3. TREE TOPPER STAR (5-pointed yellow star)
-        // =========================================================================
-        int starCenterY = 168;
-        int starMaxSize = 34;
+        // 4. Decorative flowers inside the krathong
+        drawFilledCircle(t, cx - 14 * scale, cy + 13 * scale, 6 * scale, flowerColor);
+        drawFilledCircle(t, cx + 14 * scale, cy + 13 * scale, 6 * scale, flowerColor);
+        drawFilledCircle(t, cx, cy + 14 * scale, 7 * scale, "white");
 
-        christmasTurtle.penColor("yellow");
-        christmasTurtle.width(4);
+        // 5. Three incense sticks (ธูป)
+        t.penColor("peru");
+        t.width(2);
+        double[] angles = {80, 90, 100};
+        for (double ang : angles) {
+            t.up();
+            t.setPosition(cx, cy + 14 * scale);
+            t.setDirection(ang);
+            t.down();
+            t.forward(38 * scale);
 
-        for (double starSize = starMaxSize; starSize >= 4; starSize -= 5) {
-            christmasTurtle.up();
-            christmasTurtle.home();
-            christmasTurtle.left(90);
-            christmasTurtle.forward(starCenterY);
-            christmasTurtle.left(90);
-            christmasTurtle.forward(starSize / 2.0);
-            christmasTurtle.right(180);
-            christmasTurtle.left(90);
-            christmasTurtle.backward(starSize * 0.16);
-            christmasTurtle.right(90);
-            christmasTurtle.down();
+            // Glowing red incense tip
+            t.penColor("red");
+            t.width(3);
+            t.forward(3 * scale);
 
-            // Draw 5 points of the star
-            for (int point = 0; point < 5; point++) {
-                christmasTurtle.forward(starSize);
-                christmasTurtle.right(144);
-            }
+            // Reset pen for next stick
+            t.penColor("peru");
+            t.width(2);
         }
 
-        // =========================================================================
-        // 4. WHITE GARLANDS (Consolidated into a single loop for efficiency)
-        // =========================================================================
-        double[] garlandStartX = {38, 55, 72};
-        double[] garlandStartY = {105, 42, -28};
-        double[] garlandStep = {7.5, 10.8, 14.2};
-
-        christmasTurtle.penColor("white");
-        christmasTurtle.width(3);
-
-        for (int tier = 0; tier < garlandStartX.length; tier++) {
-            christmasTurtle.up();
-            christmasTurtle.home();
-            christmasTurtle.backward(garlandStartX[tier]);
-            christmasTurtle.left(90);
-            christmasTurtle.forward(garlandStartY[tier]);
-            christmasTurtle.right(90);
-            christmasTurtle.right(22);
-            christmasTurtle.down();
-
-            for (int segment = 0; segment < 11; segment++) {
-                christmasTurtle.forward(garlandStep[tier]);
-                christmasTurtle.left(4);
-            }
-        }
-
-        // =========================================================================
-        // 5. CHRISTMAS ORNAMENTS (Pastel & festive color palette)
-        // =========================================================================
-        int ornamentDiameter = 14;
-        double[] ornamentX = {-18, 18, -35, 0, 35, -52, -18, 18, 52};
-        double[] ornamentY = { 99, 99,  35, 31, 35, -33, -41, -41, -33};
-        String[] ornamentColors = {
-                "red", "aquamarine", "pink", "darkgoldenrod", "blue",
-                "goldenrod", "lightsalmon", "lightseagreen", "plum"
-        };
-
-        christmasTurtle.width(ornamentDiameter);
-
-        for (int index = 0; index < ornamentX.length; index++) {
-            christmasTurtle.penColor(ornamentColors[index]);
-            christmasTurtle.up();
-            christmasTurtle.home();
-
-            // Use conditional check for left/right movement
-            if (ornamentX[index] >= 0) {
-                christmasTurtle.forward(ornamentX[index]);
-            } else {
-                christmasTurtle.backward(-ornamentX[index]);
-            }
-
-            christmasTurtle.left(90);
-            christmasTurtle.forward(ornamentY[index]);
-            christmasTurtle.down();
-            christmasTurtle.forward(0.1);
-        }
-
-        // =========================================================================
-        // 6. GIFT BOXES (Square boxes with cross ribbons and bows under the tree)
-        // =========================================================================
-        double[] giftCenterX = {-60, 60};
-        int giftBottomY = -130; // Aligned with the bottom of the tree trunk
-        int giftWidth = 32;
-        int giftHeight = 28;
-
-        for (int box = 0; box < giftCenterX.length; box++) {
-            // Select gift box color using if-else
-            if (box == 0) {
-                christmasTurtle.penColor("crimson");
-            } else {
-                christmasTurtle.penColor("royalblue");
-            }
-
-            // Fill rectangular box body with horizontal lines for sharp corners
-            christmasTurtle.width(4);
-            for (int row = 0; row <= giftHeight; row += 3) {
-                christmasTurtle.up();
-                christmasTurtle.home();
-                christmasTurtle.forward(giftCenterX[box] - (giftWidth / 2.0));
-                christmasTurtle.left(90);
-                christmasTurtle.forward(giftBottomY + row);
-                christmasTurtle.right(90);
-                christmasTurtle.down();
-                christmasTurtle.forward(giftWidth);
-            }
-
-            // Select ribbon and bow color
-            if (box == 0) {
-                christmasTurtle.penColor("gold");
-            } else {
-                christmasTurtle.penColor("navajowhite");
-            }
-            christmasTurtle.width(4);
-
-            // Vertical center ribbon
-            christmasTurtle.up();
-            christmasTurtle.home();
-            christmasTurtle.forward(giftCenterX[box]);
-            christmasTurtle.left(90);
-            christmasTurtle.forward(giftBottomY);
-            christmasTurtle.down();
-            christmasTurtle.forward(giftHeight);
-
-            // Horizontal center ribbon
-            christmasTurtle.up();
-            christmasTurtle.home();
-            christmasTurtle.forward(giftCenterX[box] - (giftWidth / 2.0));
-            christmasTurtle.left(90);
-            christmasTurtle.forward(giftBottomY + (giftHeight / 2.0));
-            christmasTurtle.right(90);
-            christmasTurtle.down();
-            christmasTurtle.forward(giftWidth);
-
-            // Two bow loops on top of the gift box
-            christmasTurtle.width(3);
-            for (int side = -1; side <= 1; side += 2) {
-                christmasTurtle.up();
-                christmasTurtle.home();
-                christmasTurtle.forward(giftCenterX[box] + (side * 5));
-                christmasTurtle.left(90);
-                christmasTurtle.forward(giftBottomY + giftHeight + 4);
-                christmasTurtle.down();
-                for (int i = 0; i < 12; i++) {
-                    christmasTurtle.forward(2);
-                    christmasTurtle.right(30);
-                }
-            }
-        }
-
-        // =========================================================================
-        // 7. CLEANUP (Reset pen width and park the turtle at the bottom-right)
-        // =========================================================================
-        christmasTurtle.width(1);
-        christmasTurtle.up();
-        christmasTurtle.home();
-        christmasTurtle.forward(160);
-        christmasTurtle.right(90);
-        christmasTurtle.forward(160);
+        // 6. Lit Candle (เทียน) & Flame
+        drawFilledRect(t, cx - 3 * scale, cy + 14 * scale, 6 * scale, 26 * scale, "gold");
+        // Outer orange flame
+        drawFilledCircle(t, cx, cy + 45 * scale, 5 * scale, "darkorange");
+        // Inner bright white-yellow flame
+        drawFilledCircle(t, cx, cy + 44 * scale, 2.5 * scale, "yellow");
     }
 }
